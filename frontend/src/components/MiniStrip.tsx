@@ -29,7 +29,7 @@ export function MiniStrip({
       </div>
     );
   return (
-    <div className={`grid gap-1.5 bg-white p-2 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.4)] ${className}`} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+    <div className={`grid gap-1.5 rounded-sm border-2 border-ink bg-white p-2 pop-shadow ${className}`} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className={`grid aspect-[3/2] grid-cols-2 transition ${i === active ? 'outline-2 outline-offset-2 outline-ink' : ''}`}>
           {cell(left?.[i])}

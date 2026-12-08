@@ -24,13 +24,13 @@ export function ShareLink({ url, text }: { url: string; text?: string }) {
           value={url}
           onFocus={(e) => e.currentTarget.select()}
           aria-label="Share link"
-          className="min-w-0 flex-1 rounded-full border-2 border-ink bg-white px-5 py-3 font-mono text-sm"
+          className="min-w-0 flex-1 rounded-full border-2 border-ink bg-white px-5 py-3 text-sm font-semibold"
         />
-        <Button onClick={copy}>{copied ? 'Copied!' : 'Copy link'}</Button>
+        <Button variant="secondary" onClick={copy}>{copied ? 'Copied!' : 'Copy link'}</Button>
       </div>
       {canShare && (
-        <Button variant="ghost" className="mt-2 px-1!" onClick={() => navigator.share({ title: 'Long-Distance Photobooth', text, url }).catch(() => {})}>
-          Share via…
+        <Button className="mt-3 w-full sm:w-auto" onClick={() => navigator.share({ title: 'Long-Distance Photobooth', text, url }).catch(() => {})}>
+          Share…
         </Button>
       )}
     </div>

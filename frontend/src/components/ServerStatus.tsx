@@ -51,7 +51,7 @@ export function ServerStatus() {
   return (
     <div
       role="status"
-      className={`sticky top-0 z-50 flex items-center justify-center gap-2 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider ${state === 'down' ? 'bg-red-700 text-white' : 'bg-ink text-paper'}`}
+      className={`sticky top-0 z-50 flex items-center justify-center gap-2 px-4 py-2 text-center text-xs font-semibold ${state === 'down' ? 'bg-red-700 text-white' : 'border-b-2 border-ink bg-butter text-ink'}`}
     >
       {state === 'slow' && <Spinner className="h-3.5 w-3.5 shrink-0" />}
       {text}

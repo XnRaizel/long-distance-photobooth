@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useRef, useState } from 'react';
 import { useCamera } from '../hooks/useCamera';
 import { FILTERS, filterCss, type FilterId } from '../lib/filters';
 import { captureHalf } from '../lib/image';
@@ -89,7 +89,7 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
     }
   }, [videoRef, worn.length]);
 
-  // Countdown ticker: N → … → 1 → snap.
+  // Countdown ticker: N â†’ â€¦ â†’ 1 â†’ snap.
   useEffect(() => {
     if (phase === 'getready') {
       const t = setTimeout(beginCountdown, 1400);
@@ -163,24 +163,24 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
   /* ---------- the viewfinder ---------- */
 
   const live = (
-    <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-900 lg:aspect-auto lg:h-full">
+    <div className="relative aspect-[3/4] w-full overflow-hidden bg-ink lg:aspect-auto lg:h-full">
       <video ref={videoRef} autoPlay playsInline muted className="h-full w-full -scale-x-100 object-cover" style={{ filter: css }} />
       {ready && <StickerOverlay videoRef={videoRef} canvasRef={overlayRef} stickers={worn} css={css} />}
       {!ready && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-paper">
           <Spinner className="h-6 w-6" />
-          <span className="text-xs uppercase tracking-widest">Starting camera…</span>
+          <span className="text-xs">Starting cameraâ€¦</span>
         </div>
       )}
       {pending && <img src={pending.url} alt={`Your photo ${index + 1}`} className="absolute inset-0 h-full w-full object-cover" style={{ filter: css }} />}
       {phase === 'countdown' && count > 0 && (
         <div key={count} className="absolute inset-0 flex items-center justify-center bg-black/10">
-          <span className="animate-pop font-display text-[8rem] leading-none text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] sm:text-[9rem]">{count}</span>
+          <span className="animate-pop font-display text-[8rem] font-bold leading-none text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] sm:text-[9rem]">{count}</span>
         </div>
       )}
       {phase === 'getready' && (
         <div className="absolute inset-x-0 bottom-4 text-center">
-          <span className="rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white">Next pose…</span>
+          <span className="rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-white">Next poseâ€¦</span>
         </div>
       )}
       <div className={`pointer-events-none absolute inset-0 bg-white transition-opacity duration-300 ${flash ? 'opacity-100' : 'opacity-0'}`} />
@@ -193,19 +193,19 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
       className={`absolute top-3 z-10 w-[30%] overflow-hidden rounded-xl shadow-lg ring-2 ring-white lg:static lg:z-auto lg:h-full lg:w-full lg:rounded-none lg:shadow-none lg:ring-0 ${side === 'right' ? 'left-3' : 'right-3'}`}
     >
       <img src={partner} alt={`${partnerName ?? 'Friend'}'s pose ${index + 1}`} className="aspect-[3/4] h-full w-full object-cover lg:aspect-auto" style={{ filter: css }} />
-      <span className="absolute inset-x-0 bottom-0 bg-black/55 py-0.5 text-center text-[9px] font-semibold uppercase tracking-widest text-white lg:hidden">{partnerName}</span>
+      <span className="absolute inset-x-0 bottom-0 bg-black/55 py-0.5 text-center text-[9px] font-semibold text-white lg:hidden">{partnerName}</span>
     </div>
   ) : (
-    <div className="hidden h-full w-full flex-col items-center justify-center gap-2 bg-[repeating-linear-gradient(45deg,#f1eee7_0_10px,#e9e5dc_10px_20px)] text-center text-ink/40 lg:flex">
+    <div className="hidden h-full w-full flex-col items-center justify-center gap-2 bg-[repeating-linear-gradient(45deg,#ffe3ec_0_10px,#ffd3e1_10px_20px)] text-center text-ink/50 lg:flex">
       <Star className="h-5 w-5" />
-      <span className="px-3 text-[10px] font-semibold uppercase tracking-widest">Friend’s half</span>
+      <span className="px-3 font-display text-xs font-bold">Friendâ€™s half</span>
     </div>
   );
 
   /* ---------- settings (sidebar on desktop, bottom sheet on phones) ---------- */
 
   const decks: { id: Deck; label: string }[] = [
-    { id: 'props', label: worn.length ? `Props · ${worn.length}` : 'Props' },
+    { id: 'props', label: worn.length ? `Props Â· ${worn.length}` : 'Props' },
     { id: 'look', label: 'Look' },
     ...(onLayoutChange ? [{ id: 'layout' as Deck, label: 'Layout' }] : []),
     ...(template && onTemplateChange ? [{ id: 'template' as Deck, label: 'Style' }] : []),
@@ -233,7 +233,7 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
 
   const shutter =
     phase === 'review' ? (
-      <button onClick={accept} aria-label={last ? 'Finish' : 'Continue'} className="grid h-[76px] w-[76px] place-items-center rounded-full bg-ink text-paper shadow-lg transition hover:scale-105 active:scale-95">
+      <button onClick={accept} aria-label={last ? 'Finish' : 'Continue'} className="grid h-[76px] w-[76px] place-items-center rounded-full border-[3px] border-ink bg-mint text-ink pop-shadow transition hover:scale-105 active:scale-95">
         <svg viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="m5 12 5 5L20 7" />
         </svg>
@@ -243,9 +243,9 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
         onClick={counting ? cancelCountdown : beginCountdown}
         disabled={!ready}
         aria-label={counting ? 'Cancel countdown' : 'Take photo'}
-        className="group grid h-[76px] w-[76px] place-items-center rounded-full border-4 border-ink bg-paper transition active:scale-95 disabled:opacity-40"
+        className="group grid h-[76px] w-[76px] place-items-center rounded-full border-[3px] border-ink bg-white pop-shadow transition active:scale-95 disabled:opacity-40"
       >
-        <span className={`block bg-ink transition-all duration-200 ${counting ? 'h-7 w-7 rounded-md' : 'h-14 w-14 rounded-full group-hover:h-12 group-hover:w-12'}`} />
+        <span className={`block border-2 border-ink bg-pink transition-all duration-200 ${counting ? 'h-7 w-7 rounded-md' : 'h-14 w-14 rounded-full group-hover:h-12 group-hover:w-12'}`} />
       </button>
     );
 
@@ -254,19 +254,19 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
       <section className="min-w-0">
         {/* Header */}
         <div className="mb-3 flex items-center justify-between gap-4">
-          <p className="font-display text-3xl uppercase leading-none sm:text-4xl">
-            Frame {index + 1} <span className="text-ink/30">/ {TOTAL}</span>
+          <p className="font-display text-3xl font-bold leading-none sm:text-4xl">
+            Frame {index + 1} <span className="text-pink">/ {TOTAL}</span>
           </p>
           <div className="flex gap-1" aria-label={`${shots.length} of ${TOTAL} photos taken`}>
             {Array.from({ length: TOTAL }, (_, i) => (
-              <span key={i} className={`h-1.5 rounded-full transition-colors ${TOTAL > 4 ? 'w-3 sm:w-5' : 'w-6 sm:w-10'} ${i < shots.length ? 'bg-ink' : i === shots.length ? 'bg-ink/40' : 'bg-ink/15'}`} />
+              <span key={i} className={`h-2 rounded-full border border-ink/20 transition-colors ${TOTAL > 4 ? 'w-3 sm:w-5' : 'w-6 sm:w-10'} ${i < shots.length ? 'border-ink bg-pink' : i === shots.length ? 'bg-rose' : 'bg-white'}`} />
             ))}
           </div>
         </div>
 
         {/* Viewfinder: big portrait on phones, side-by-side frame on desktop */}
-        <div className="mx-auto w-[min(100%,calc(58dvh*0.75))] lg:w-full lg:rounded-2xl lg:bg-white lg:p-3 lg:shadow-[0_18px_50px_-20px_rgba(0,0,0,0.45)]">
-          <div className="relative overflow-hidden rounded-3xl lg:grid lg:aspect-[3/2] lg:grid-cols-2 lg:rounded-xl">
+        <div className="mx-auto w-[min(100%,calc(58dvh*0.75))] lg:w-full lg:card lg:p-3">
+          <div className="relative overflow-hidden rounded-3xl border-2 border-ink pop-shadow lg:grid lg:border-0 lg:shadow-none lg:aspect-[3/2] lg:grid-cols-2 lg:rounded-xl">
             {side === 'left' ? live : other}
             {side === 'right' ? live : other}
           </div>
@@ -283,7 +283,7 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
           </div>
           <div className="flex flex-col items-center gap-1">
             {shutter}
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-ink/55">
+            <span className="font-display text-xs font-bold text-ink/60">
               {phase === 'review' ? (last ? 'Finish' : 'Continue') : phase === 'getready' ? 'Get ready' : counting ? 'Cancel' : 'Shoot'}
             </span>
           </div>
@@ -291,7 +291,7 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
         </div>
 
         {/* Phone: setting chips open a bottom sheet */}
-        <div className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] lg:hidden">
+        <div className="mt-4 flex gap-2 overflow-x-auto pb-1.5 pr-1 [scrollbar-width:none] lg:hidden">
           {decks.map((d) => (
             <button
               key={d.id}
@@ -299,7 +299,7 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
                 setDeck(d.id);
                 setSheet(true);
               }}
-              className="shrink-0 rounded-full border-2 border-ink/15 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider transition active:scale-95"
+              className="shrink-0 rounded-full border-2 border-ink bg-white px-4 py-1.5 font-display text-sm font-bold pop-shadow transition active:translate-y-0.5 active:shadow-none"
             >
               {d.label}
             </button>
@@ -310,7 +310,7 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
         {shots.length > 0 && (
           <div className="mt-4 flex gap-1.5 overflow-x-auto [scrollbar-width:none] lg:hidden">
             {Array.from({ length: TOTAL }, (_, i) => (
-              <div key={i} className={`grid aspect-[3/2] w-16 shrink-0 grid-cols-2 overflow-hidden rounded-md bg-ink/10 ${i === shots.length ? 'ring-2 ring-ink' : ''}`}>
+              <div key={i} className={`grid aspect-[3/2] w-16 shrink-0 grid-cols-2 overflow-hidden rounded-md border-2 border-ink/20 bg-white ${i === shots.length ? 'border-pink!' : ''}`}>
                 {[stripLeft?.[i], stripRight?.[i]].map((src, k) =>
                   src ? <img key={k} src={src} alt="" className="h-full w-full object-cover" style={{ filter: css }} /> : <span key={k} />,
                 )}
@@ -322,14 +322,14 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
 
       {/* Desktop: settings sidebar */}
       <aside className="hidden min-w-0 space-y-6 lg:block lg:pt-12">
-        <div className="rounded-3xl bg-white p-5 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35)] ring-1 ring-ink/5">
+        <div className="card p-5">
           <Tabs<Deck> label="Booth settings" value={deck} onChange={setDeck} tabs={decks} />
           <div className="mt-5 min-h-28">{deckContent(deck)}</div>
         </div>
         <MiniStrip left={stripLeft} right={stripRight} filter={filter} layout={layout} active={shots.length < TOTAL ? shots.length : undefined} className={getLayout(layout).cols > 1 ? 'w-64' : 'w-40'} />
       </aside>
 
-      <Sheet open={sheet} onClose={() => setSheet(false)} title={decks.find((d) => d.id === deck)?.label.split(' ·')[0] ?? ''}>
+      <Sheet open={sheet} onClose={() => setSheet(false)} title={decks.find((d) => d.id === deck)?.label.split(' Â·')[0] ?? ''}>
         {deckContent(deck)}
       </Sheet>
     </div>
@@ -340,7 +340,7 @@ type Deck = 'props' | 'look' | 'layout' | 'template' | 'timer';
 
 function FilterBadge({ filter }: { filter: FilterId }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-4 py-1.5 text-sm font-semibold uppercase tracking-wider">
+    <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-4 py-1.5 text-sm font-semibold">
       <span className="h-4 w-4 rounded-full" style={{ background: 'linear-gradient(135deg,#f7c59f,#ef6f6c 35%,#6aa9e9 70%,#3d348b)', filter: filterCss(filter) }} />
       {FILTERS.find((f) => f.id === filter)?.name ?? filter}
     </span>

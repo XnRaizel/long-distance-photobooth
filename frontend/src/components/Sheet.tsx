@@ -18,12 +18,12 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`absolute inset-x-0 bottom-0 max-h-[60dvh] overflow-y-auto rounded-t-3xl bg-white px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 transition-transform duration-300 ease-out ${open ? 'translate-y-0 shadow-[0_-20px_50px_-20px_rgba(0,0,0,0.4)]' : 'translate-y-full'}`}
+        className={`absolute inset-x-0 bottom-0 max-h-[60dvh] overflow-y-auto rounded-t-3xl border-2 border-b-0 border-ink bg-white px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 transition-transform duration-300 ease-out ${open ? 'translate-y-0 shadow-[0_-20px_50px_-20px_rgba(0,0,0,0.4)]' : 'translate-y-full'}`}
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-ink/15" />
         <div className="mb-4 flex items-center justify-between">
-          <p className="font-display text-2xl uppercase">{title}</p>
-          <button onClick={onClose} className="rounded-full bg-ink px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-paper active:scale-95">
+          <p className="font-display text-2xl font-bold">{title}</p>
+          <button onClick={onClose} className="rounded-full border-2 border-ink bg-pink px-4 py-1 font-display text-sm font-bold text-ink active:scale-95">
             Done
           </button>
         </div>

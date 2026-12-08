@@ -51,18 +51,18 @@ export function FramesGallery({ session, filter, strip }: { session: Session; fi
     <div>
       <div className="grid grid-cols-2 gap-3 sm:gap-4">
         {frames.map((f, i) => (
-          <figure key={i} className="group relative overflow-hidden rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-ink/5">
+          <figure key={i} className="group relative overflow-hidden rounded-2xl border-2 border-ink bg-white p-1.5">
             <div className="grid aspect-[3/2] grid-cols-2 overflow-hidden rounded-lg">
               <img src={f.a} alt="" loading="lazy" className="h-full w-full object-cover" style={{ filter: css }} />
               <img src={f.b} alt="" loading="lazy" className="h-full w-full object-cover" style={{ filter: css }} />
             </div>
             <figcaption className="flex items-center justify-between px-1.5 pb-0.5 pt-2">
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-ink/50">Photo {i + 1}</span>
+              <span className="font-display text-xs font-bold text-ink/60">Photo {i + 1}</span>
               <button
                 onClick={() => one(i)}
                 disabled={busy !== null}
                 aria-label={`Download photo ${i + 1}`}
-                className="grid h-8 w-8 place-items-center rounded-full bg-ink text-paper transition hover:scale-105 active:scale-95 disabled:opacity-40"
+                className="grid h-8 w-8 place-items-center rounded-full border-2 border-ink bg-pink text-ink transition hover:scale-105 active:scale-95 disabled:opacity-40"
               >
                 {busy === i ? <Spinner className="h-3.5 w-3.5" /> : <DownloadIcon />}
               </button>

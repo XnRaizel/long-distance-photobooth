@@ -27,7 +27,7 @@ export function NameForm({ cta, onSubmit }: { cta: string; onSubmit: (name: stri
         maxLength={30}
         autoComplete="given-name"
         placeholder="Your name"
-        className="min-w-0 flex-1 rounded-full border-2 border-ink bg-white px-5 py-3 text-base outline-none focus:ring-4 focus:ring-ink/15"
+        className="min-w-0 flex-1 rounded-full border-2 border-ink bg-white px-5 py-3 text-base font-semibold outline-none focus:ring-4 focus:ring-pink/50"
       />
       <Button type="submit" disabled={!trimmed}>
         <Star className="h-4 w-4" /> {cta}

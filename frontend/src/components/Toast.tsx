@@ -19,7 +19,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`animate-fade-up flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)] ${t.tone === 'error' ? 'bg-red-700 text-white' : 'bg-ink text-paper'}`}
+            className={`animate-fade-up flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)] ${t.tone === 'error' ? 'bg-red-700 text-white' : 'border-2 border-ink bg-butter text-ink pop-shadow'}`}
           >
             {t.tone === 'ok' ? '✓' : '!'} {t.text}
           </div>

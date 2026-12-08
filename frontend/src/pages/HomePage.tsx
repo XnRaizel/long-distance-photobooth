@@ -66,7 +66,7 @@ export function HomePage() {
       <div className="mx-auto flex max-w-md animate-fade-up flex-col items-center gap-6 py-10 text-center">
         <MiniStrip left={previews} filter={filter} layout={layout} className={layout === 'strip' || layout === 'single' ? 'w-40' : 'w-64'} />
         {!error ? (
-          <p className="flex items-center gap-2 font-display text-2xl uppercase">
+          <p className="flex items-center gap-2 font-display text-2xl">
             <Spinner /> Developing your photos…
           </p>
         ) : (
@@ -99,7 +99,7 @@ export function HomePage() {
             <ShareLink url={shareUrl(id)} text={`${name} started a photo strip with you!`} />
           </div>
           <div className="mt-6 flex flex-wrap gap-4 text-sm">
-            <Link to={`/join/${id}`} className="font-semibold uppercase tracking-wider underline underline-offset-4">
+            <Link to={`/join/${id}`} className="font-display font-bold underline underline-offset-4">
               Wait here
             </Link>
           </div>
@@ -118,7 +118,7 @@ export function HomePage() {
           <Heading>
             Long-distance
             <br />
-            photobooth
+            <span className="font-script text-[1.25em] leading-[0.8] text-pink">photobooth</span> <span className="inline-block animate-bounce [animation-duration:2.4s]">♡</span>
           </Heading>
           <p className="mt-5 max-w-md text-lg text-ink/75">
             Shoot your half. Send the link. Your friend adds theirs.
@@ -132,11 +132,10 @@ export function HomePage() {
               }}
             />
           </div>
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
-            {['Free', 'No sign-up', 'Works on phones'].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
-                <span className="grid h-4 w-4 place-items-center rounded-full bg-ink text-[9px] text-paper">✓</span>
-                {t}
+          <ul className="mt-6 flex flex-wrap gap-2 font-display text-xs font-bold">
+            {([['Free', 'bg-mint'], ['No sign-up', 'bg-butter'], ['Works on phones', 'bg-sky']] as const).map(([t, bg]) => (
+              <li key={t} className={`flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1 ${bg}`}>
+                ✓ {t}
               </li>
             ))}
           </ul>
@@ -145,8 +144,8 @@ export function HomePage() {
       </div>
 
       {/* Ticker band */}
-      <div className="relative left-1/2 my-8 w-screen sm:my-10 -translate-x-1/2 overflow-hidden border-y-2 border-ink bg-ink py-3 text-paper">
-        <div className="flex w-max animate-marquee gap-8 font-display text-2xl uppercase">
+      <div className="relative left-1/2 my-8 w-screen sm:my-10 -translate-x-1/2 overflow-hidden -rotate-1 border-y-2 border-ink bg-pink py-3 text-ink">
+        <div className="flex w-max animate-marquee gap-8 font-display text-xl sm:text-2xl">
           {[...TICKER, ...TICKER].map((t, i) => (
             <span key={i} className="flex items-center gap-8">
               {t} <Star className="h-4 w-4" />
@@ -156,25 +155,25 @@ export function HomePage() {
       </div>
 
       {/* Features */}
-      <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-4 lg:grid-cols-4">
-        <Feature n={FILTERS.length} title="Looks" text="B&W, sepia, vivid & more." />
-        <Feature n={TEMPLATES.length} title="Templates" text="Classic, film, starry…" />
-        <Feature n={LAYOUTS.length} title="Layouts" text="Strip, single, 2×2, 3×3." />
-        <Feature n={STICKERS.length} title="Props" text="Hats, ears, shades…" />
+      <div className="grid grid-cols-2 gap-3 py-4 sm:gap-5 lg:grid-cols-4">
+        <Feature n={FILTERS.length} icon="🎨" tone="bg-butter" title="Looks" text="B&W, sepia, vivid & more." />
+        <Feature n={TEMPLATES.length} icon="🎀" tone="bg-rose" title="Templates" text="Classic, film, starry…" />
+        <Feature n={LAYOUTS.length} icon="🖼️" tone="bg-sky" title="Layouts" text="Strip, single, 2×2, 3×3." />
+        <Feature n={STICKERS.length} icon="🐶" tone="bg-mint" title="Props" text="Hats, ears, shades…" />
       </div>
 
       <Faq />
 
       {/* Closing CTA */}
-      <div className="mt-14 rounded-3xl bg-ink px-6 py-10 sm:py-12 text-center text-paper sm:px-12">
-        <Star className="mx-auto h-8 w-8" />
-        <p className="mt-4 font-display text-4xl uppercase leading-none sm:text-6xl">Miss them? Take a photo together.</p>
+      <div className="card mt-14 bg-butter! px-6 py-10 text-center sm:px-12 sm:py-12">
+        <p className="text-4xl">💌</p>
+        <p className="mt-3 font-display text-3xl leading-tight sm:text-5xl">Miss them? Take a photo together.</p>
         <button
           onClick={() => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
             setTimeout(() => document.getElementById('name')?.focus(), 400);
           }}
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-paper px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-ink transition hover:bg-white active:scale-95"
+          className="mt-7 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-pink px-7 py-3 font-display text-base font-bold text-ink pop-shadow transition hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none"
         >
           <Star className="h-4 w-4" /> Start the booth
         </button>
@@ -193,13 +192,13 @@ const FAQS: [string, string][] = [
 function Faq() {
   return (
     <section className="mx-auto mt-14 max-w-3xl">
-      <h2 className="font-display text-4xl uppercase sm:text-5xl">FAQ</h2>
-      <div className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+      <h2 className="font-display text-4xl sm:text-5xl">Questions? <span className="font-script text-pink">answers!</span></h2>
+      <div className="card mt-6 divide-y-2 divide-dashed divide-ink/15 px-5 sm:px-6">
         {FAQS.map(([q, a]) => (
           <details key={q} className="group py-4">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold sm:text-lg [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold sm:text-lg [&::-webkit-details-marker]:hidden">
               {q}
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-ink text-sm transition group-open:rotate-45">+</span>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-rose text-sm font-bold transition group-open:rotate-45">+</span>
             </summary>
             <p className="mt-3 pr-10 leading-relaxed text-ink/70">{a}</p>
           </details>
@@ -209,20 +208,21 @@ function Faq() {
   );
 }
 
-function Feature({ n, title, text }: { n: number; title: string; text: string }) {
+function Feature({ n, icon, tone, title, text }: { n: number; icon: string; tone: string; title: string; text: string }) {
   return (
-    <div className="border-t-2 border-ink pt-4">
-      <p className="font-display text-4xl uppercase sm:text-5xl">
-        {n} <span className="text-xl sm:text-2xl">{title}</span>
+    <div className="card p-4 transition hover:-translate-y-1 sm:p-5">
+      <span className={`grid h-11 w-11 place-items-center rounded-xl border-2 border-ink text-xl ${tone}`} aria-hidden="true">{icon}</span>
+      <p className="mt-3 font-display text-3xl sm:text-4xl">
+        {n} <span className="text-lg sm:text-xl">{title}</span>
       </p>
-      <p className="mt-1 text-sm text-ink/60">{text}</p>
+      <p className="mt-1 text-sm font-semibold text-ink/60">{text}</p>
     </div>
   );
 }
 
 /** Decorative sample strip; cycles through the looks on hover. */
 function HeroStrip() {
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(() => Math.max(0, FILTERS.findIndex((x) => x.id === 'normal')));
   const f = FILTERS[i % FILTERS.length];
   return (
     <button
@@ -232,17 +232,19 @@ function HeroStrip() {
       className="group relative mx-auto hidden w-52 md:block"
       aria-label="Preview the looks"
     >
-      <Star className="absolute -left-10 -top-8 h-12 w-12 transition-transform duration-700 group-hover:rotate-90" />
-      <div className="rotate-3 bg-white p-2.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] transition-transform duration-500 group-hover:rotate-1">
+      <Star className="absolute -left-10 -top-8 h-12 w-12 text-pink transition-transform duration-700 group-hover:rotate-90" />
+      <span className="absolute -right-8 top-1/3 text-3xl transition-transform duration-500 group-hover:scale-125" aria-hidden="true">💗</span>
+      <span className="absolute -bottom-2 -left-8 text-2xl" aria-hidden="true">✨</span>
+      <div className="rotate-3 rounded-sm border-2 border-ink bg-white p-2.5 shadow-[6px_6px_0_var(--color-ink)] transition-transform duration-500 group-hover:rotate-1">
         {[0, 1, 2, 3].map((k) => (
           <div key={k} className="mb-2 grid aspect-[3/2] grid-cols-2 last:mb-0" style={{ filter: filterCss(f.id) }}>
-            <div className="flex items-end bg-[linear-gradient(135deg,#f7c59f,#ef6f6c)] p-1.5 text-[9px] font-semibold uppercase tracking-widest text-white">You</div>
-            <div className="flex items-end bg-[linear-gradient(135deg,#6aa9e9,#3d348b)] p-1.5 text-[9px] font-semibold uppercase tracking-widest text-white">Them</div>
+            <div className="flex items-end bg-[linear-gradient(135deg,#ffd3e1,#ff8fb4)] p-1.5 font-display text-[10px] text-white">You</div>
+            <div className="flex items-end bg-[linear-gradient(135deg,#c6e4ff,#8fb8ff)] p-1.5 font-display text-[10px] text-white">Them</div>
           </div>
         ))}
-        <p className="pt-2 text-center font-display text-sm uppercase">You ✦ Them</p>
+        <p className="pt-2 text-center font-display text-sm">You ♡ Them</p>
       </div>
-      <p className="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/50">Look: {f.name}</p>
+      <p className="mt-4 text-center font-display text-xs text-ink/60">Look: {f.name}</p>
     </button>
   );
 }

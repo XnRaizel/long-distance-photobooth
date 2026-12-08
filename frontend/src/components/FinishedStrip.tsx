@@ -112,12 +112,12 @@ export function FinishedStrip({ session, initial }: { session: Session; initial?
     <div className="grid animate-fade-up grid-cols-1 items-start gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-x-16 lg:gap-y-8">
       {/* Title */}
       <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:pt-6">
-        <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink/60">
+        <p className="mb-3 flex items-center gap-2 text-xs font-semibold text-ink/60">
           <span className={`h-2 w-2 rounded-full ${printed ? 'bg-emerald-500' : 'animate-pulse bg-red-500'}`} />
           {printed ? 'Printed' : 'Printing…'} · {formatStripDate(new Date(session.createdAt))}
         </p>
         <Heading className="break-words">
-          {session.nameA} <Star className="inline h-8 w-8 align-middle sm:h-12 sm:w-12" /> {nameB}
+          {session.nameA} <Star className="inline h-8 w-8 align-middle text-pink sm:h-12 sm:w-12" /> {nameB}
         </Heading>
       </div>
 
@@ -131,7 +131,7 @@ export function FinishedStrip({ session, initial }: { session: Session; initial?
             {restyling && <Spinner className="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2" />}
           </div>
         ) : (
-          <p className="flex items-center gap-2 font-display text-2xl uppercase">
+          <p className="flex items-center gap-2 font-display text-2xl font-bold">
             <Spinner /> Developing…
           </p>
         )}
@@ -140,7 +140,7 @@ export function FinishedStrip({ session, initial }: { session: Session; initial?
       {/* Actions */}
       <div className="min-w-0 lg:col-start-2 lg:row-start-2">
         <div className={`transition-opacity duration-500 ${printed ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
-          <div className="-mx-1 rounded-3xl bg-white p-4 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35)] ring-1 ring-ink/5 sm:mx-0 sm:p-6">
+          <div className="card p-4 sm:p-6">
             <Tabs<Panel>
               label="Finished strip options"
               value={panel}
@@ -183,15 +183,15 @@ export function FinishedStrip({ session, initial }: { session: Session; initial?
               {panel === 'restyle' && (
                 <div>
                   <div className="mb-3 flex items-baseline justify-between gap-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/60">Look</p>
+                    <p className="font-display text-sm font-bold text-ink/60">Look</p>
                     {!isOriginal && (
-                      <button className="text-xs font-semibold uppercase tracking-wider underline underline-offset-4" onClick={() => setStyle({ filter: session.filter, template: session.template })}>
+                      <button className="text-xs font-semibold underline underline-offset-4" onClick={() => setStyle({ filter: session.filter, template: session.template })}>
                         Reset to original
                       </button>
                     )}
                   </div>
                   <FilterPicker value={style.filter} onChange={(filter) => setStyle((s) => ({ ...s, filter }))} />
-                  <p className="mb-3 mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/60">Template</p>
+                  <p className="mb-3 mt-6 font-display text-sm font-bold text-ink/60">Template</p>
                   <TemplatePicker
                     value={style.template}
                     onChange={(template) => setStyle((s) => ({ ...s, template }))}
@@ -207,7 +207,7 @@ export function FinishedStrip({ session, initial }: { session: Session; initial?
               )}
             </div>
           </div>
-          <Link to="/" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider underline underline-offset-4">
+          <Link to="/" className="mt-6 inline-flex items-center gap-2 font-display text-base font-bold underline underline-offset-4">
             <Star className="h-3.5 w-3.5" /> New strip
           </Link>
         </div>

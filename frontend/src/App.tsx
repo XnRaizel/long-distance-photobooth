@@ -13,10 +13,10 @@ export function App() {
     <div className="flex min-h-dvh flex-col overflow-x-clip">
       <ServerStatus />
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:py-5">
-        <Link to="/" className="group flex items-center gap-2 font-display text-lg uppercase tracking-wide sm:text-xl">
-          <Star className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90" />
+        <Link to="/" className="group flex items-center gap-2 font-display text-lg sm:text-xl">
+          <span className="grid h-9 w-9 place-items-center rounded-xl border-2 border-ink bg-pink pop-shadow transition-transform duration-500 group-hover:rotate-12"><Star className="h-4 w-4" /></span>
           <span>
-            Long-Distance <span className="hidden min-[380px]:inline">Photobooth</span>
+            Long-distance <span className="hidden text-pink min-[380px]:inline">photobooth</span>
           </span>
         </Link>
         <div className="flex items-center gap-4">
@@ -30,12 +30,12 @@ export function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
-      <footer className="border-t border-ink/10 px-5 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-xs text-ink/50 sm:flex-row">
-          <span className="flex items-center gap-2 font-display text-sm uppercase tracking-wide text-ink">
-            <Star className="h-3.5 w-3.5" /> Long-Distance Photobooth
+      <footer className="border-t-2 border-ink/10 bg-white/50 px-5 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-xs font-semibold text-ink/50 sm:flex-row">
+          <span className="flex items-center gap-2 font-display text-sm text-ink">
+            <Star className="h-3.5 w-3.5 text-pink" /> Long-distance photobooth
           </span>
-          <span>Free · No sign-up</span>
+          <span>Free · No sign-up · Made with ♡</span>
         </div>
       </footer>
     </div>

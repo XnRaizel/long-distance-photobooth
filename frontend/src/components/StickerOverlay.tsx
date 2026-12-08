@@ -94,7 +94,7 @@ export function StickerOverlay({
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full -scale-x-100 object-cover" style={{ filter: css }} aria-hidden="true" />
       {hint && (
         <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center">
-          <span className="flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white">
+          <span className="flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-white">
             {status === 'loading' && <Spinner className="h-3 w-3" />}
             {hint}
           </span>

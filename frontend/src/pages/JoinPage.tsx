@@ -49,7 +49,7 @@ export function JoinPage() {
       );
     }
     return (
-      <p className="flex items-center justify-center gap-2 py-20 font-display text-2xl uppercase">
+      <p className="flex items-center justify-center gap-2 py-20 font-display text-2xl">
         <Spinner /> Loading…
       </p>
     );
@@ -82,7 +82,7 @@ function OwnerWaiting({ session, onUpdate }: { session: Session; onUpdate: (s: S
         <div className="mt-8 max-w-lg">
           <ShareLink url={shareUrl(session.id)} text={`${session.nameA} started a photo strip with you!`} />
         </div>
-        <p className="mt-6 flex items-center gap-2 text-xs uppercase tracking-widest text-ink/50">
+        <p className="mt-6 flex items-center gap-2 text-xs text-ink/50">
           <Spinner className="h-3 w-3" /> Waiting…
         </p>
       </div>
@@ -155,7 +155,7 @@ function GuestFlow({ session, reload }: { session: Session; reload: () => Promis
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-6 py-16 text-center">
         {!error ? (
-          <p className="flex items-center gap-2 font-display text-2xl uppercase">
+          <p className="flex items-center gap-2 font-display text-2xl">
             <Spinner /> Sending your photos…
           </p>
         ) : (
