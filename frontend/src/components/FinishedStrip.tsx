@@ -109,9 +109,20 @@ export function FinishedStrip({ session, initial }: { session: Session; initial?
   const count = session.photosA.length;
 
   return (
-    <div className="grid animate-fade-up items-start gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
+    <div className="grid animate-fade-up grid-cols-1 items-start gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-x-16 lg:gap-y-8">
+      {/* Title */}
+      <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:pt-6">
+        <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink/60">
+          <span className={`h-2 w-2 rounded-full ${printed ? 'bg-emerald-500' : 'animate-pulse bg-red-500'}`} />
+          {printed ? 'Printed' : 'Printing…'} · {formatStripDate(new Date(session.createdAt))}
+        </p>
+        <Heading className="break-words">
+          {session.nameA} <Star className="inline h-8 w-8 align-middle sm:h-12 sm:w-12" /> {nameB}
+        </Heading>
+      </div>
+
       {/* The print */}
-      <div className="order-2 lg:sticky lg:top-6 lg:order-1">
+      <div className="flex min-w-0 justify-center lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
         {error ? (
           <Notice title="Couldn’t develop the strip">{error}</Notice>
         ) : shown ? (
@@ -126,27 +137,16 @@ export function FinishedStrip({ session, initial }: { session: Session; initial?
         )}
       </div>
 
-      {/* Details + actions */}
-      <div className="order-1 lg:order-2 lg:pt-6">
-        <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink/60">
-          <span className={`h-2 w-2 rounded-full ${printed ? 'bg-emerald-500' : 'animate-pulse bg-red-500'}`} />
-          {printed ? 'Printed' : 'Printing…'} · {formatStripDate(new Date(session.createdAt))}
-        </p>
-        <Heading className="break-words">
-          {session.nameA} <Star className="inline h-8 w-8 align-middle sm:h-12 sm:w-12" /> {nameB}
-        </Heading>
-        <p className="mt-4 text-lg text-ink/70">
-          {count === 1 ? 'One frame' : `${count} frames`}, two places, one {session.layout === 'strip' ? 'strip' : 'print'}.
-        </p>
-
-        <div className={`mt-8 transition-opacity duration-500 ${printed ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
-          <div className="rounded-3xl bg-white p-4 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35)] ring-1 ring-ink/5 sm:p-6">
+      {/* Actions */}
+      <div className="min-w-0 lg:col-start-2 lg:row-start-2">
+        <div className={`transition-opacity duration-500 ${printed ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+          <div className="-mx-1 rounded-3xl bg-white p-4 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35)] ring-1 ring-ink/5 sm:mx-0 sm:p-6">
             <Tabs<Panel>
               label="Finished strip options"
               value={panel}
               onChange={setPanel}
               tabs={[
-                { id: 'save', label: 'Save & share' },
+                { id: 'save', label: 'Save' },
                 { id: 'photos', label: count === 1 ? 'Photo' : `Photos (${count})` },
                 { id: 'restyle', label: 'Restyle' },
               ]}
@@ -155,11 +155,12 @@ export function FinishedStrip({ session, initial }: { session: Session; initial?
               {panel === 'save' && (
                 <div className="space-y-6">
                   <div className="flex flex-wrap gap-3">
-                    <Button onClick={download} disabled={!shown || downloading || restyling}>
-                      {downloading ? 'Preparing…' : 'Download strip (PNG)'}
+                    <Button className="flex-1 sm:flex-none" onClick={download} disabled={!shown || downloading || restyling}>
+                      {downloading ? 'Preparing…' : 'Download'}
                     </Button>
                     <Button
                       variant="secondary"
+                      className="flex-1 sm:flex-none"
                       onClick={() => {
                         setAnimate(true);
                         setPrinted(false);
@@ -170,14 +171,12 @@ export function FinishedStrip({ session, initial }: { session: Session; initial?
                     </Button>
                   </div>
                   <div>
-                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/60">Link to this strip</p>
                     <ShareLink url={shareUrl(session.id)} />
                   </div>
                 </div>
               )}
               {panel === 'photos' && (
                 <>
-                  <p className="mb-4 text-sm text-ink/60">Each frame as its own photo, with your look applied.</p>
                   <FramesGallery session={session} filter={style.filter} strip={stripBlob} />
                 </>
               )}
@@ -203,13 +202,13 @@ export function FinishedStrip({ session, initial }: { session: Session; initial?
                     nameA={session.nameA}
                     nameB={nameB}
                   />
-                  <p className="mt-4 rounded-xl bg-paper px-4 py-3 text-xs text-ink/60">Restyling changes your downloads only. The shared link keeps the original.</p>
+                  <p className="mt-4 text-xs text-ink/50">Only changes your downloads.</p>
                 </div>
               )}
             </div>
           </div>
           <Link to="/" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider underline underline-offset-4">
-            <Star className="h-3.5 w-3.5" /> Start a new strip
+            <Star className="h-3.5 w-3.5" /> New strip
           </Link>
         </div>
       </div>

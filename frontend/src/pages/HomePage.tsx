@@ -93,14 +93,14 @@ export function HomePage() {
           <Eyebrow>Almost there</Eyebrow>
           <Heading>Your half is ready</Heading>
           <p className="mt-5 max-w-md text-lg text-ink/75">
-            Send this link to your friend. They’ll see your poses one by one and fill in the right side. Open the same link anytime to see the finished strip.
+            Send this link to your friend. The strip prints when they’re done.
           </p>
           <div className="mt-8 max-w-lg">
             <ShareLink url={shareUrl(id)} text={`${name} started a photo strip with you!`} />
           </div>
           <div className="mt-6 flex flex-wrap gap-4 text-sm">
             <Link to={`/join/${id}`} className="font-semibold uppercase tracking-wider underline underline-offset-4">
-              Wait for my friend here
+              Wait here
             </Link>
           </div>
         </div>
@@ -112,7 +112,7 @@ export function HomePage() {
 
   return (
     <div className="animate-fade-up">
-      <div className="grid items-center gap-12 py-4 md:grid-cols-[1.3fr_1fr] md:py-10">
+      <div className="grid items-center gap-12 py-2 md:grid-cols-[1.3fr_1fr] md:py-10">
         <div>
           <Eyebrow>Two places · one strip</Eyebrow>
           <Heading>
@@ -120,8 +120,8 @@ export function HomePage() {
             <br />
             photobooth
           </Heading>
-          <p className="mt-6 max-w-md text-lg text-ink/75">
-            Take four photos on your side of the frame. Send the link. Your friend poses next to you from wherever they are. We print the strip.
+          <p className="mt-5 max-w-md text-lg text-ink/75">
+            Shoot your half. Send the link. Your friend adds theirs.
           </p>
           <div className="mt-8">
             <NameForm
@@ -133,27 +133,19 @@ export function HomePage() {
             />
           </div>
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-wider text-ink/55">
-            {['Free', 'No sign-up', 'Works on phones', 'Nothing to install'].map((t) => (
+            {['Free', 'No sign-up', 'Works on phones'].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <span className="grid h-4 w-4 place-items-center rounded-full bg-ink text-[9px] text-paper">✓</span>
                 {t}
               </li>
             ))}
           </ul>
-          <ol className="mt-12 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-4">
-            {['Take 4 photos', 'Send the link', 'Friend fills the right side', 'Print & download'].map((s, i) => (
-              <li key={s}>
-                <span className="font-display text-2xl">0{i + 1}</span>
-                <p className="mt-1 leading-snug text-ink/70">{s}</p>
-              </li>
-            ))}
-          </ol>
         </div>
         <HeroStrip />
       </div>
 
       {/* Ticker band */}
-      <div className="relative left-1/2 my-10 w-screen -translate-x-1/2 overflow-hidden border-y-2 border-ink bg-ink py-3 text-paper">
+      <div className="relative left-1/2 my-8 w-screen sm:my-10 -translate-x-1/2 overflow-hidden border-y-2 border-ink bg-ink py-3 text-paper">
         <div className="flex w-max animate-marquee gap-8 font-display text-2xl uppercase">
           {[...TICKER, ...TICKER].map((t, i) => (
             <span key={i} className="flex items-center gap-8">
@@ -164,20 +156,19 @@ export function HomePage() {
       </div>
 
       {/* Features */}
-      <div className="grid gap-8 py-6 sm:grid-cols-2 lg:grid-cols-4">
-        <Feature n={FILTERS.length} title="Looks" text="Classic B&W, Noir, Sepia, Vintage, Vivid, Faded, or just Normal. Switch anytime, even after shooting." />
-        <Feature n={TEMPLATES.length} title="Templates" text="Clean white, noir, 35mm film, cream, starry night, blush. Restyle the finished strip before you download." />
-        <Feature n={LAYOUTS.length} title="Layouts" text="Classic 4-frame strip, a single big frame, a 2×2 grid or a 3×3 grid. Countdown of 3, 5 or 10 seconds." />
-        <Feature n={STICKERS.length} title="Props" text="Top hats, shades, crowns, bunny ears and more that follow your face, plus real booth sounds." />
+      <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-4 lg:grid-cols-4">
+        <Feature n={FILTERS.length} title="Looks" text="B&W, sepia, vivid & more." />
+        <Feature n={TEMPLATES.length} title="Templates" text="Classic, film, starry…" />
+        <Feature n={LAYOUTS.length} title="Layouts" text="Strip, single, 2×2, 3×3." />
+        <Feature n={STICKERS.length} title="Props" text="Hats, ears, shades…" />
       </div>
 
       <Faq />
 
       {/* Closing CTA */}
-      <div className="mt-16 rounded-3xl bg-ink px-6 py-12 text-center text-paper sm:px-12">
+      <div className="mt-14 rounded-3xl bg-ink px-6 py-10 sm:py-12 text-center text-paper sm:px-12">
         <Star className="mx-auto h-8 w-8" />
         <p className="mt-4 font-display text-4xl uppercase leading-none sm:text-6xl">Miss them? Take a photo together.</p>
-        <p className="mx-auto mt-4 max-w-md text-paper/70">It takes about a minute. No account, no app, just a link.</p>
         <button
           onClick={() => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -193,21 +184,20 @@ export function HomePage() {
 }
 
 const FAQS: [string, string][] = [
-  ['Is it really free?', 'Yes. No account, no watermark, no app. Just enter your name and go.'],
-  ['How does my friend join?', 'After your photos, you get a link. Send it any way you like. They open it, see your poses one by one, and take theirs next to you.'],
-  ['Does it work on phones?', 'Yes, on iPhone (Safari) and Android (Chrome). If the link opens inside Instagram, Messenger or TikTok, tap “Open in browser”, because those in-app browsers often block the camera.'],
-  ['Who can see our photos?', 'Anyone who has the strip’s link. Links are random and hard to guess, but don’t share them publicly if you want the photos private.'],
-  ['Can I download the photos separately?', 'Yes. On the finished strip, open the Photos tab to save each frame on its own, or all of them as a .zip.'],
+  ['Is it free?', 'Yes. No account, no watermark.'],
+  ['Camera not working?', 'Open the link in Safari or Chrome, not inside Messenger or Instagram, and allow camera access.'],
+  ['Who can see our photos?', 'Only people with the link.'],
+  ['Can I save single photos?', 'Yes, in the Photos tab of the finished strip.'],
 ];
 
 function Faq() {
   return (
-    <section className="mx-auto mt-16 max-w-3xl">
-      <h2 className="font-display text-4xl uppercase sm:text-5xl">Questions</h2>
+    <section className="mx-auto mt-14 max-w-3xl">
+      <h2 className="font-display text-4xl uppercase sm:text-5xl">FAQ</h2>
       <div className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
         {FAQS.map(([q, a]) => (
           <details key={q} className="group py-4">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold sm:text-lg [&::-webkit-details-marker]:hidden">
               {q}
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-ink text-sm transition group-open:rotate-45">+</span>
             </summary>
@@ -222,10 +212,10 @@ function Faq() {
 function Feature({ n, title, text }: { n: number; title: string; text: string }) {
   return (
     <div className="border-t-2 border-ink pt-4">
-      <p className="font-display text-5xl uppercase">
-        {n} <span className="text-2xl">{title}</span>
+      <p className="font-display text-4xl uppercase sm:text-5xl">
+        {n} <span className="text-xl sm:text-2xl">{title}</span>
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-ink/70">{text}</p>
+      <p className="mt-1 text-sm text-ink/60">{text}</p>
     </div>
   );
 }

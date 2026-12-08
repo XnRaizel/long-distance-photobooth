@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useCamera } from '../hooks/useCamera';
 import { FILTERS, filterCss, type FilterId } from '../lib/filters';
 import { captureHalf } from '../lib/image';
@@ -11,6 +11,7 @@ import { FilterPicker, LayoutPicker, StickerPicker, TemplatePicker, TimerPicker 
 import { StickerOverlay } from './StickerOverlay';
 import { Tabs } from './Tabs';
 import { MiniStrip } from './MiniStrip';
+import { Sheet } from './Sheet';
 import { Star } from './Star';
 import { Button, Notice, Spinner } from './ui';
 
@@ -41,6 +42,7 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
   const [props, setProps] = useState<StickerSet>({});
   const worn = stickerList(props);
   const [deck, setDeck] = useState<Deck>('props');
+  const [sheet, setSheet] = useState(false);
   const [timer, setTimer] = usePref<number>('pb:timer', 3);
   const [shots, setShots] = useState<Shot[]>([]);
   const [pending, setPending] = useState<Shot | null>(null);
@@ -151,8 +153,17 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
     );
   }
 
+  const partner = partnerPhotos?.[index];
+  const mine = shots.map((s) => s.url);
+  const stripLeft = side === 'left' ? mine : partnerPhotos;
+  const stripRight = side === 'right' ? mine : partnerPhotos;
+  const counting = phase === 'countdown' || phase === 'getready';
+  const last = index + 1 === TOTAL;
+
+  /* ---------- the viewfinder ---------- */
+
   const live = (
-    <div className="relative h-full w-full overflow-hidden bg-neutral-900">
+    <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-900 lg:aspect-auto lg:h-full">
       <video ref={videoRef} autoPlay playsInline muted className="h-full w-full -scale-x-100 object-cover" style={{ filter: css }} />
       {ready && <StickerOverlay videoRef={videoRef} canvasRef={overlayRef} stickers={worn} css={css} />}
       {!ready && (
@@ -164,11 +175,11 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
       {pending && <img src={pending.url} alt={`Your photo ${index + 1}`} className="absolute inset-0 h-full w-full object-cover" style={{ filter: css }} />}
       {phase === 'countdown' && count > 0 && (
         <div key={count} className="absolute inset-0 flex items-center justify-center bg-black/10">
-          <span className="animate-pop font-display text-[6.5rem] leading-none text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] sm:text-[9rem]">{count}</span>
+          <span className="animate-pop font-display text-[8rem] leading-none text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] sm:text-[9rem]">{count}</span>
         </div>
       )}
       {phase === 'getready' && (
-        <div className="absolute inset-x-0 bottom-3 text-center">
+        <div className="absolute inset-x-0 bottom-4 text-center">
           <span className="rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white">Next pose…</span>
         </div>
       )}
@@ -176,152 +187,156 @@ export function Booth({ side, myName, partnerPhotos, partnerName, filter, onFilt
     </div>
   );
 
-  const partner = partnerPhotos?.[index];
+  // Phone: friend's pose floats as a picture-in-picture. Desktop: it's the other half of the frame.
   const other = partner ? (
-    <img src={partner} alt={`${partnerName ?? 'Friend'}'s pose ${index + 1}`} className="h-full w-full object-cover" style={{ filter: css }} />
+    <div
+      className={`absolute top-3 z-10 w-[30%] overflow-hidden rounded-xl shadow-lg ring-2 ring-white lg:static lg:z-auto lg:h-full lg:w-full lg:rounded-none lg:shadow-none lg:ring-0 ${side === 'right' ? 'left-3' : 'right-3'}`}
+    >
+      <img src={partner} alt={`${partnerName ?? 'Friend'}'s pose ${index + 1}`} className="aspect-[3/4] h-full w-full object-cover lg:aspect-auto" style={{ filter: css }} />
+      <span className="absolute inset-x-0 bottom-0 bg-black/55 py-0.5 text-center text-[9px] font-semibold uppercase tracking-widest text-white lg:hidden">{partnerName}</span>
+    </div>
   ) : (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[repeating-linear-gradient(45deg,#f1eee7_0_10px,#e9e5dc_10px_20px)] text-center text-ink/40">
+    <div className="hidden h-full w-full flex-col items-center justify-center gap-2 bg-[repeating-linear-gradient(45deg,#f1eee7_0_10px,#e9e5dc_10px_20px)] text-center text-ink/40 lg:flex">
       <Star className="h-5 w-5" />
-      <span className="px-3 text-[10px] font-semibold uppercase tracking-widest">Your friend’s half</span>
+      <span className="px-3 text-[10px] font-semibold uppercase tracking-widest">Friend’s half</span>
     </div>
   );
 
-  const mine = shots.map((s) => s.url);
-  const stripLeft = side === 'left' ? mine : partnerPhotos;
-  const stripRight = side === 'right' ? mine : partnerPhotos;
-  const counting = phase === 'countdown' || phase === 'getready';
+  /* ---------- settings (sidebar on desktop, bottom sheet on phones) ---------- */
+
+  const decks: { id: Deck; label: string }[] = [
+    { id: 'props', label: worn.length ? `Props · ${worn.length}` : 'Props' },
+    { id: 'look', label: 'Look' },
+    ...(onLayoutChange ? [{ id: 'layout' as Deck, label: 'Layout' }] : []),
+    ...(template && onTemplateChange ? [{ id: 'template' as Deck, label: 'Style' }] : []),
+    { id: 'timer', label: `${timer}s` },
+  ];
+
+  const deckContent = (d: Deck) => (
+    <div key={d} className="animate-fade-up">
+      {d === 'props' && <StickerPicker value={props} onChange={setProps} />}
+      {d === 'look' && (onFilterChange ? <FilterPicker value={filter} onChange={onFilterChange} /> : <FilterBadge filter={filter} />)}
+      {d === 'layout' && onLayoutChange && (
+        <>
+          <LayoutPicker value={layout} onChange={onLayoutChange} disabled={shots.length > 0 || phase !== 'idle'} />
+          {shots.length > 0 && <p className="mt-3 text-xs text-ink/50">Locked after the first photo.</p>}
+        </>
+      )}
+      {d === 'template' && template && onTemplateChange && (
+        <TemplatePicker value={template} onChange={onTemplateChange} layout={layout} filter={filter} photosA={stripLeft} photosB={stripRight} nameA={side === 'left' ? myName : partnerName ?? 'Friend'} nameB={side === 'right' ? myName : 'Friend'} />
+      )}
+      {d === 'timer' && <TimerPicker value={timer} onChange={setTimer} />}
+    </div>
+  );
+
+  /* ---------- controls ---------- */
+
+  const shutter =
+    phase === 'review' ? (
+      <button onClick={accept} aria-label={last ? 'Finish' : 'Continue'} className="grid h-[76px] w-[76px] place-items-center rounded-full bg-ink text-paper shadow-lg transition hover:scale-105 active:scale-95">
+        <svg viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m5 12 5 5L20 7" />
+        </svg>
+      </button>
+    ) : (
+      <button
+        onClick={counting ? cancelCountdown : beginCountdown}
+        disabled={!ready}
+        aria-label={counting ? 'Cancel countdown' : 'Take photo'}
+        className="group grid h-[76px] w-[76px] place-items-center rounded-full border-4 border-ink bg-paper transition active:scale-95 disabled:opacity-40"
+      >
+        <span className={`block bg-ink transition-all duration-200 ${counting ? 'h-7 w-7 rounded-md' : 'h-14 w-14 rounded-full group-hover:h-12 group-hover:w-12'}`} />
+      </button>
+    );
 
   return (
-    <div className="mx-auto grid max-w-6xl animate-fade-up gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10">
-      <section>
-        {/* Header: frame counter + progress */}
-        <div className="mb-3 flex items-end justify-between gap-4">
-          <div>
-            <p className="font-display text-3xl uppercase leading-none sm:text-4xl">
-              Frame {index + 1} <span className="text-ink/30">/ {TOTAL}</span>
-            </p>
-            {partner && <p className="mt-1.5 text-xs font-semibold uppercase tracking-widest text-ink/60">Match {partnerName}’s pose →</p>}
-          </div>
-          <div className="flex gap-1.5" aria-label={`${shots.length} of ${TOTAL} photos taken`}>
+    <div className="mx-auto grid max-w-6xl animate-fade-up grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10">
+      <section className="min-w-0">
+        {/* Header */}
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <p className="font-display text-3xl uppercase leading-none sm:text-4xl">
+            Frame {index + 1} <span className="text-ink/30">/ {TOTAL}</span>
+          </p>
+          <div className="flex gap-1" aria-label={`${shots.length} of ${TOTAL} photos taken`}>
             {Array.from({ length: TOTAL }, (_, i) => (
-              <span key={i} className={`h-1.5 rounded-full transition-colors ${TOTAL > 4 ? 'w-3 sm:w-5' : 'w-7 sm:w-10'} ${i < shots.length ? 'bg-ink' : i === shots.length ? 'bg-ink/40' : 'bg-ink/15'}`} />
+              <span key={i} className={`h-1.5 rounded-full transition-colors ${TOTAL > 4 ? 'w-3 sm:w-5' : 'w-6 sm:w-10'} ${i < shots.length ? 'bg-ink' : i === shots.length ? 'bg-ink/40' : 'bg-ink/15'}`} />
             ))}
           </div>
         </div>
 
-        {/* The frame: full-bleed on phones */}
-        <div className="-mx-5 bg-white p-2 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.45)] sm:mx-0 sm:rounded-2xl sm:p-3">
-          <div className="grid aspect-[3/2] grid-cols-2 overflow-hidden sm:rounded-xl">
+        {/* Viewfinder: big portrait on phones, side-by-side frame on desktop */}
+        <div className="mx-auto w-[min(100%,calc(58dvh*0.75))] lg:w-full lg:rounded-2xl lg:bg-white lg:p-3 lg:shadow-[0_18px_50px_-20px_rgba(0,0,0,0.45)]">
+          <div className="relative overflow-hidden rounded-3xl lg:grid lg:aspect-[3/2] lg:grid-cols-2 lg:rounded-xl">
             {side === 'left' ? live : other}
             {side === 'right' ? live : other}
           </div>
         </div>
 
         {/* Controls */}
-        <div className="mt-5 grid min-h-24 grid-cols-[1fr_auto_1fr] items-center gap-3">
+        <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
           <div className="justify-self-start">
             {phase === 'review' && (
-              <Button variant="secondary" onClick={retake}>
+              <Button variant="secondary" className="px-4! sm:px-6!" onClick={retake}>
                 Retake
               </Button>
             )}
           </div>
-
-          <div className="flex flex-col items-center gap-1.5">
-            {phase === 'review' ? (
-              <button
-                onClick={accept}
-                className="grid h-20 w-20 place-items-center rounded-full bg-ink text-paper shadow-lg transition hover:scale-105 active:scale-95"
-                aria-label={index + 1 === TOTAL ? 'Finish' : 'Continue'}
-              >
-                <svg viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="m5 12 5 5L20 7" />
-                </svg>
-              </button>
-            ) : (
-              <button
-                onClick={counting ? cancelCountdown : beginCountdown}
-                disabled={!ready}
-                aria-label={counting ? 'Cancel countdown' : 'Take photo'}
-                className="group grid h-20 w-20 place-items-center rounded-full border-4 border-ink bg-paper transition active:scale-95 disabled:opacity-40"
-              >
-                <span className={`block bg-ink transition-all duration-200 ${counting ? 'h-7 w-7 rounded-md' : 'h-14 w-14 rounded-full group-hover:h-12 group-hover:w-12'}`} />
-              </button>
-            )}
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-ink/60">
-              {phase === 'review' ? (index + 1 === TOTAL ? 'Finish' : 'Continue') : counting ? (phase === 'getready' ? 'Get ready' : 'Tap to cancel') : 'Shoot'}
+          <div className="flex flex-col items-center gap-1">
+            {shutter}
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-ink/55">
+              {phase === 'review' ? (last ? 'Finish' : 'Continue') : phase === 'getready' ? 'Get ready' : counting ? 'Cancel' : 'Shoot'}
             </span>
           </div>
-
-          <div className="justify-self-end text-right">
-            {captureError && <p className="text-sm text-red-700">{captureError}</p>}
-            {phase === 'idle' && !captureError && <p className="hidden text-[11px] uppercase tracking-widest text-ink/40 sm:block">Space to shoot</p>}
-          </div>
+          <div className="justify-self-end text-right">{captureError && <p className="text-xs text-red-700">{captureError}</p>}</div>
         </div>
+
+        {/* Phone: setting chips open a bottom sheet */}
+        <div className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] lg:hidden">
+          {decks.map((d) => (
+            <button
+              key={d.id}
+              onClick={() => {
+                setDeck(d.id);
+                setSheet(true);
+              }}
+              className="shrink-0 rounded-full border-2 border-ink/15 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider transition active:scale-95"
+            >
+              {d.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Phone: progress thumbnails */}
+        {shots.length > 0 && (
+          <div className="mt-4 flex gap-1.5 overflow-x-auto [scrollbar-width:none] lg:hidden">
+            {Array.from({ length: TOTAL }, (_, i) => (
+              <div key={i} className={`grid aspect-[3/2] w-16 shrink-0 grid-cols-2 overflow-hidden rounded-md bg-ink/10 ${i === shots.length ? 'ring-2 ring-ink' : ''}`}>
+                {[stripLeft?.[i], stripRight?.[i]].map((src, k) =>
+                  src ? <img key={k} src={src} alt="" className="h-full w-full object-cover" style={{ filter: css }} /> : <span key={k} />,
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
-      {/* Control deck */}
-      <aside className="space-y-6 lg:pt-12">
-        <div className="rounded-3xl bg-white p-4 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35)] ring-1 ring-ink/5 sm:p-5">
-          <Tabs<Deck>
-            label="Booth settings"
-            value={deck}
-            onChange={setDeck}
-            tabs={[
-              { id: 'props', label: worn.length ? `Props · ${worn.length}` : 'Props' },
-              { id: 'look', label: 'Look' },
-              ...(onLayoutChange ? [{ id: 'layout' as Deck, label: 'Layout' }] : []),
-              ...(template && onTemplateChange ? [{ id: 'template' as Deck, label: 'Style' }] : []),
-              { id: 'timer', label: `${timer}s` },
-            ]}
-          />
-          <div className="mt-5 min-h-28">
-            {deck === 'props' && (
-              <Panel hint="Mix one from each row. Props follow your face.">
-                <StickerPicker value={props} onChange={setProps} />
-              </Panel>
-            )}
-            {deck === 'look' && (
-              <Panel hint={onFilterChange ? 'Changes the whole strip, anytime.' : `Chosen by ${partnerName}.`}>
-                {onFilterChange ? <FilterPicker value={filter} onChange={onFilterChange} /> : <FilterBadge filter={filter} />}
-              </Panel>
-            )}
-            {deck === 'layout' && onLayoutChange && (
-              <Panel hint={shots.length ? 'Locked after the first photo.' : `${TOTAL} photo${TOTAL > 1 ? 's' : ''} each. Your friend gets the same layout.`}>
-                <LayoutPicker value={layout} onChange={onLayoutChange} disabled={shots.length > 0 || phase !== 'idle'} />
-              </Panel>
-            )}
-            {deck === 'template' && template && onTemplateChange && (
-              <Panel hint="The design of the printed strip.">
-                <TemplatePicker value={template} onChange={onTemplateChange} layout={layout} filter={filter} photosA={stripLeft} photosB={stripRight} nameA={side === 'left' ? myName : partnerName ?? 'Friend'} nameB={side === 'right' ? myName : 'Friend'} />
-              </Panel>
-            )}
-            {deck === 'timer' && (
-              <Panel hint="Seconds before each photo.">
-                <TimerPicker value={timer} onChange={setTimer} />
-              </Panel>
-            )}
-          </div>
+      {/* Desktop: settings sidebar */}
+      <aside className="hidden min-w-0 space-y-6 lg:block lg:pt-12">
+        <div className="rounded-3xl bg-white p-5 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35)] ring-1 ring-ink/5">
+          <Tabs<Deck> label="Booth settings" value={deck} onChange={setDeck} tabs={decks} />
+          <div className="mt-5 min-h-28">{deckContent(deck)}</div>
         </div>
-        <div className="hidden lg:block">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/60">Your strip so far</p>
-          <MiniStrip left={stripLeft} right={stripRight} filter={filter} layout={layout} active={shots.length < TOTAL ? shots.length : undefined} className={getLayout(layout).cols > 1 ? 'w-64' : 'w-40'} />
-        </div>
+        <MiniStrip left={stripLeft} right={stripRight} filter={filter} layout={layout} active={shots.length < TOTAL ? shots.length : undefined} className={getLayout(layout).cols > 1 ? 'w-64' : 'w-40'} />
       </aside>
+
+      <Sheet open={sheet} onClose={() => setSheet(false)} title={decks.find((d) => d.id === deck)?.label.split(' ·')[0] ?? ''}>
+        {deckContent(deck)}
+      </Sheet>
     </div>
   );
 }
 
 type Deck = 'props' | 'look' | 'layout' | 'template' | 'timer';
-
-function Panel({ hint, children }: { hint?: string; children: ReactNode }) {
-  return (
-    <div className="animate-fade-up">
-      {hint && <p className="mb-4 text-xs text-ink/55">{hint}</p>}
-      {children}
-    </div>
-  );
-}
 
 function FilterBadge({ filter }: { filter: FilterId }) {
   return (

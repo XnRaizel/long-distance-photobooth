@@ -20,7 +20,6 @@ export function App() {
           </span>
         </Link>
         <div className="flex items-center gap-4">
-          <span className="hidden text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/50 md:block">4 frames · 2 places</span>
           <SoundToggle />
         </div>
       </header>
@@ -36,7 +35,7 @@ export function App() {
           <span className="flex items-center gap-2 font-display text-sm uppercase tracking-wide text-ink">
             <Star className="h-3.5 w-3.5" /> Long-Distance Photobooth
           </span>
-          <span>Free · No sign-up · Anyone with a strip’s link can see it</span>
+          <span>Free · No sign-up</span>
         </div>
       </footer>
     </div>

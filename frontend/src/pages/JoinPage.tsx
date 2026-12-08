@@ -77,13 +77,13 @@ function OwnerWaiting({ session, onUpdate }: { session: Session; onUpdate: (s: S
         <Eyebrow>Waiting for your friend</Eyebrow>
         <Heading>Your half is ready</Heading>
         <p className="mt-5 max-w-md text-lg text-ink/75">
-          Send this link to your friend. Keep this page open and the strip will print here as soon as they finish.
+          Keep this page open. It prints here when your friend is done.
         </p>
         <div className="mt-8 max-w-lg">
           <ShareLink url={shareUrl(session.id)} text={`${session.nameA} started a photo strip with you!`} />
         </div>
         <p className="mt-6 flex items-center gap-2 text-xs uppercase tracking-widest text-ink/50">
-          <Spinner className="h-3 w-3" /> Checking for their photos…
+          <Spinner className="h-3 w-3" /> Waiting…
         </p>
       </div>
       <MiniStrip left={session.photosA} filter={session.filter} layout={session.layout} className={`mx-auto rotate-2 ${session.layout === 'strip' || session.layout === 'single' ? 'w-44' : 'w-72'}`} />
@@ -178,9 +178,7 @@ function GuestFlow({ session, reload }: { session: Session; reload: () => Promis
       <div>
         <Eyebrow>You’re invited</Eyebrow>
         <Heading className="break-words">{session.nameA} saved you a spot</Heading>
-        <p className="mt-6 max-w-md text-lg text-ink/75">
-          {session.nameA} took {session.photosA.length === 1 ? 'a photo' : `${session.photosA.length} photos`} on the left side of each frame. You’ll see each pose one at a time. Take yours on the right side: match it, mirror it, or react to it. Pick a 3, 5 or 10 second timer, and try the props.
-        </p>
+        <p className="mt-5 max-w-md text-lg text-ink/75">Take your photos next to {session.nameA}’s.</p>
         <div className="mt-8">
           <NameForm
             cta="Start"
