@@ -1,0 +1,14 @@
+# dependencies & builds
+node_modules/
+dist/
+.vercel/
+
+# secrets: never commit real env files
+.env
+.env.*
+!.env.example
+
+# logs / OS
+*.log
+.DS_Store
+Thumbs.db

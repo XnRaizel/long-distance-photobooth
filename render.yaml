@@ -1,0 +1,23 @@
+# Render Blueprint: New -> Blueprint -> pick this repo. (Or create the Web Service by hand; see README.)
+services:
+  - type: web
+    name: photobooth-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    # --include=dev: TypeScript is a devDependency and NODE_ENV=production would otherwise skip it.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false # you'll be prompted for it
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false # e.g. https://your-app.vercel.app (no trailing slash)

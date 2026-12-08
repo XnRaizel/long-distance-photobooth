@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f4f1ea;
+  --color-ink: #111111;
+
+  /* Chunky, stop-and-go "printer" motion. Keep in sync with PRINT_MS / PRINT_MOVES in lib/sound.ts */
+  --animate-print: print 5.2s ease-in-out both;
+  --animate-pop: pop 0.95s ease-out both;
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-marquee: marquee 28s linear infinite;
+
+  @keyframes print {
+    0% { transform: translateY(-100%); }
+    14% { transform: translateY(-88%); }
+    20% { transform: translateY(-88%); }
+    42% { transform: translateY(-58%); }
+    48% { transform: translateY(-58%); }
+    72% { transform: translateY(-26%); }
+    78% { transform: translateY(-26%); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes pop {
+    0% { transform: scale(1.7); opacity: 0; }
+    25% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.85; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
